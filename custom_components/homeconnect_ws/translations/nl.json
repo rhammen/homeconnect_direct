@@ -49,6 +49,7 @@
       "invalid_profile_file": "Profielbestand is onjuist"
     },
     "abort": {
+      "already_in_progress": "De configuratie is al bezig",
       "auth_failed": "Authenticatiefout",
       "reauth_successful": "Herauthenticatie succesvol",
       "invalid_profile_file": "Profielbestand is onjuist",
@@ -59,13 +60,38 @@
       "download_failed": "Profieldownload mislukt: {error}"
     }
   },
+  "selector": {
+    "setup_method": {
+      "options": {
+        "login": "Inloggen met Home Connect-account",
+        "upload": "Profiel-ZIP handmatig uploaden"
+      }
+    },
+    "region": {
+      "options": {
+        "eu": "Europa (EU)",
+        "na": "Noord-Amerika (NA)",
+        "cn": "China (CN)"
+      }
+    }
+  },
   "entity": {
     "switch": {
+      "switch_hood_interval_total_time_limitation": {
+        "name": "Totale intervalduur begrenzen"
+      },
+      "switch_eco_dry": {
+        "name": "EcoDry"
+      },
       "switch_power_state": {
-        "name": "Voedingsstatus"
+        "name": "Voedingsstatus",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
       },
       "switch_hygiene_plus": {
-        "name": "Hygiene Plus"
+        "name": "HygiënePlus"
       },
       "switch_extra_dry_option": {
         "name": "Extra Droog"
@@ -77,10 +103,13 @@
         "name": "VarioSpeedPlus"
       },
       "switch_silence_on_demand": {
-        "name": "Geluid dempen"
+        "name": "Silence on Demand"
       },
       "switch_brilliance_dry": {
         "name": "Brilliance Dry"
+      },
+      "switch_zeolite_dry": {
+        "name": "CrystalDry"
       },
       "switch_extra_dry": {
         "name": "Extra droog"
@@ -94,8 +123,23 @@
       "switch_multiple_beverages": {
         "name": "Multiple Beverages"
       },
+      "switch_energy_safe": {
+        "name": "Energiebesparing"
+      },
       "switch_half_load": {
         "name": "Halve belading"
+      },
+      "switch_allow_backend_connection": {
+        "name": "Cloudverbinding toestaan"
+      },
+      "switch_synchronize_with_time_server": {
+        "name": "Synchroniseren met tijdserver"
+      },
+      "switch_auto_smart_start": {
+        "name": "Automatische Smart Start"
+      },
+      "switch_smart_start": {
+        "name": "Smart Start"
       },
       "switch_child_lock": {
         "name": "Kinderslot"
@@ -129,6 +173,9 @@
       },
       "switch_laundry_hygiene": {
         "name": "Hygiene"
+      },
+      "switch_dishwasher_interior_light": {
+        "name": "emotionLight"
       },
       "switch_super_freezer": {
         "name": "Super mode vriezer"
@@ -184,6 +231,12 @@
       "switch_refrigerator_fresh_mode": {
         "name": "Opfris modus"
       },
+      "switch_extra_rinse": {
+        "name": "Extra spoelen"
+      },
+      "switch_pretreatment": {
+        "name": "Voorspoelen"
+      },
       "switch_dishwasher_eco_prognosis": {
         "name": "Eco-prognose"
       },
@@ -191,30 +244,75 @@
         "name": "Storingslampje"
       },
       "switch_dishwasher_time_light": {
-        "name": "Tijdlicht"
+        "name": "TimeLight"
       }
     },
     "binary_sensor": {
+      "binary_sensor_hood_regenerative_carbon_filter_lifetime_exceeded": {
+        "name": "Levensduur regenereerbaar geurfilter overschreden"
+      },
+      "binary_sensor_hood_regenerative_carbon_filter_lifetime_nearly_exceeded": {
+        "name": "Levensduur regenereerbaar geurfilter bijna overschreden"
+      },
+      "binary_sensor_remaining_time_auto_counting": {
+        "name": "Resterende tijd loopt"
+      },
+      "binary_sensor_favorite_001": {
+        "name": "Favorietenknop kort ingedrukt"
+      },
+      "binary_sensor_favorite_002": {
+        "name": "Favorietenknop lang ingedrukt"
+      },
       "connection": {
         "name": "Verbinding"
       },
       "binary_sensor_door_state": {
-        "name": "Deur"
+        "name": "Deur",
+        "state": {
+          "off": "Dicht",
+          "on": "Open"
+        }
+      },
+      "binary_sensor_intensiv_zone_active": {
+        "name": "IntensiveZone actief"
+      },
+      "binary_sensor_half_load_active": {
+        "name": "Halve belading actief"
+      },
+      "binary_sensor_hygiene_plus_active": {
+        "name": "HygiënePlus actief"
+      },
+      "binary_sensor_pretreatment_active": {
+        "name": "Voorspoelen actief"
       },
       "binary_sensor_eco_dry_active": {
         "name": "EcoDry Actief"
       },
       "binary_sensor_aqua_stop": {
-        "name": "AquaStop"
+        "name": "AquaStop",
+        "state": {
+          "on": "Fout gedetecteerd",
+          "off": "Geen fout"
+        }
       },
       "binary_sensor_low_water_pressure": {
-        "name": "Lage waterdruk"
+        "name": "Lage waterdruk",
+        "state": {
+          "on": "Fout gedetecteerd",
+          "off": "Geen fout"
+        }
       },
       "binary_sensor_bean_container_empty": {
         "name": "Bonenreservoir leeg"
       },
       "binary_remote_start_allowed": {
         "name": "Start op afstand"
+      },
+      "binary_local_control_active": {
+        "name": "Lokale bediening actief"
+      },
+      "binary_remote_control_active": {
+        "name": "Bediening op afstand actief"
       },
       "binary_sensor_refresher_level": {
         "name": "Verfrisser vulniveau",
@@ -244,8 +342,18 @@
           "off": "OK"
         }
       },
+      "binary_sensor_program_finished_sanitized": {
+        "name": "Programma hygiënisch voltooid"
+      },
+      "binary_sensor_program_finished": {
+        "name": "Programma voltooid"
+      },
       "binary_sensor_program_aborted": {
-        "name": "Programma afgebroken"
+        "name": "Programma afgebroken",
+        "state": {
+          "on": "Fout gedetecteerd",
+          "off": "Geen fout"
+        }
       },
       "binary_sensor_foam_detection": {
         "name": "Schuimdetectie"
@@ -280,6 +388,9 @@
       "binary_sensor_freezer_low_voltage": {
         "name": "Lage voedingsspanning"
       },
+      "binary_sensor_alarm_clock_elapsed": {
+        "name": "Wekker afgelopen"
+      },
       "binary_sensor_dryer_cooldown_running": {
         "name": "Afkoelfase"
       },
@@ -291,6 +402,9 @@
       }
     },
     "sensor": {
+      "sensor_silence_on_demand_remaining_time": {
+        "name": "Resterende tijd Silence on Demand"
+      },
       "sensor_remaining_program_time": {
         "name": "Resterende tijd"
       },
@@ -336,18 +450,18 @@
           "dishcare_dishwasher_program_intensiv70": "Intensief 70°",
           "dishcare_dishwasher_program_auto2": "Auto 45-65°",
           "dishcare_dishwasher_program_eco50": "Eco 50°",
-          "dishcare_dishwasher_program_quick45": "Speed 45°",
+          "dishcare_dishwasher_program_quick45": "Snel 45°",
           "dishcare_dishwasher_program_prerinse": "Voorspoelen",
           "dishcare_dishwasher_program_quick65": "Speed 65°",
           "dishcare_dishwasher_program_machinecare": "Machinereiniging",
           "dishcare_dishwasher_program_glas40": "Glas 40°",
-          "dishcare_dishwasher_program_glasshine": "brilliantShine",
+          "dishcare_dishwasher_program_glassshine": "brilliantShine",
           "dishcare_dishwasher_program_intensivpower": "Intensief+ 70°",
           "dishcare_dishwasher_program_kurz60": "Speed 60°",
           "dishcare_dishwasher_program_learningdishwasher": "Intelligent",
           "dishcare_dishwasher_program_maxefficient": "Max Efficient",
-          "dishcare_dishwasher_program_mixedload": "Mix belading",
-          "dishcare_dishwasher_program_nightwash": "Stil 50°",
+          "dishcare_dishwasher_program_mixedload": "Gemengde belading",
+          "dishcare_dishwasher_program_nightwash": "Nachtprogramma 50°",
           "dishcare_dishwasher_program_quickd": "Snel Was & Droog",
           "dishcare_dishwasher_program_super60": "Super 60°",
           "favorite_001": "Favoriet 1",
@@ -360,6 +474,10 @@
           "favorite_008": "Favoriet 8",
           "favorite_009": "Favoriet 9",
           "favorite_010": "Favoriet 10",
+          "cooking_common_program_hood_venting": "Ventilatorstand",
+          "cooking_common_program_hood_automatic": "Automatische modus",
+          "cooking_common_program_hood_interval": "Intervalventilatie",
+          "cooking_common_program_hood_delayedshutoff": "Ventilatornaloop",
           "cooking_oven_program_heatingmode_bottomheating": "Verw.wijze: Onderverwarming",
           "cooking_oven_program_heatingmode_frozenheatupspecial": "Verw.wijze: CoolStart functie",
           "cooking_oven_program_heatingmode_grilllargearea": "Verw.wijze: Grill, groot gebied",
@@ -640,6 +758,26 @@
           "laundrycare_common_program_memory6": "Opgeslagen 6",
           "laundrycare_common_program_memory7": "Opgeslagen 7",
           "laundrycare_common_program_memory8": "Opgeslagen 8",
+          "favorite_011": "Favoriet 11",
+          "favorite_012": "Favoriet 12",
+          "favorite_013": "Favoriet 13",
+          "favorite_014": "Favoriet 14",
+          "favorite_015": "Favoriet 15",
+          "favorite_016": "Favoriet 16",
+          "favorite_017": "Favoriet 17",
+          "favorite_018": "Favoriet 18",
+          "favorite_019": "Favoriet 19",
+          "favorite_020": "Favoriet 20",
+          "favorite_021": "Favoriet 21",
+          "favorite_022": "Favoriet 22",
+          "favorite_023": "Favoriet 23",
+          "favorite_024": "Favoriet 24",
+          "favorite_025": "Favoriet 25",
+          "favorite_026": "Favoriet 26",
+          "favorite_027": "Favoriet 27",
+          "favorite_028": "Favoriet 28",
+          "favorite_029": "Favoriet 29",
+          "favorite_030": "Favoriet 30",
           "laundrycare_dryer_program_blankets": "Dekens",
           "laundrycare_dryer_program_businessshirts": "Overhemden/blouses",
           "laundrycare_dryer_program_businessshirts_easyiron": "Overhemden/blouses kreukherstellend",
@@ -740,6 +878,44 @@
           "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Speciale Spoeling"
         }
       },
+      "sensor_hood_filter_message": {
+        "name": "Melding",
+        "state": {
+          "carbon_filter_saturated": "Geurfilter verzadigd",
+          "grease_filter_saturated": "Vetfilter verzadigd",
+          "regenerative_carbon_filter_saturated": "Regenereerbaar geurfilter verzadigd",
+          "carbon_filter_nearly_saturated": "Geurfilter bijna verzadigd",
+          "grease_filter_nearly_saturated": "Vetfilter bijna verzadigd",
+          "regenerative_carbon_filter_nearly_saturated": "Regenereerbaar geurfilter bijna verzadigd",
+          "software_update_available": "Software-update beschikbaar",
+          "software_download_available": "Softwaredownload beschikbaar",
+          "software_update_successful": "Software-update geslaagd",
+          "none": "Geen melding"
+        }
+      },
+      "sensor_dishwasher_message": {
+        "name": "Melding",
+        "state": {
+          "drain_pump_blocked": "Afvoerpomp geblokkeerd",
+          "draining_not_possible": "Afpompen niet mogelijk",
+          "flexspray_error_blocked": "FlexSpray geblokkeerd",
+          "flexspray_error_general": "FlexSpray-fout",
+          "flexspray_error_spray_arm_not_mounted": "Sproeiarm niet gemonteerd",
+          "waterheater_calcified": "Waterverwarming verkalkt",
+          "check_filter_system": "Filtersysteem controleren",
+          "machine_care_and_filter_cleaning_reminder": "Machinereiniging en filterreiniging nodig",
+          "smart_filter_cleaning_reminder": "Slimme filterreiniging nodig",
+          "machine_care_reminder": "Machinereiniging nodig",
+          "low_voltage": "Lage spanning",
+          "low_water_pressure": "Lage waterdruk",
+          "program_aborted": "Programma afgebroken",
+          "internal_error": "Interne fout",
+          "software_update_available": "Software-update beschikbaar",
+          "software_download_available": "Softwaredownload beschikbaar",
+          "software_update_successful": "Software-update geslaagd",
+          "none": "Geen melding"
+        }
+      },
       "sensor_rinse_aid": {
         "name": "Glansspoelmiddel",
         "state": {
@@ -798,7 +974,7 @@
         "name": "Interval Aan"
       },
       "sensor_delayed_shutoff_time": {
-        "name": "Vertraagde uitschakeling"
+        "name": "Duur ventilatornaloop"
       },
       "sensor_power_state": {
         "name": "Voedingsstatus",
@@ -813,9 +989,9 @@
         "name": "Deur",
         "state": {
           "open": "Open",
-          "closed": "Gesloten",
+          "closed": "Dicht",
           "locked": "Vergrendeld",
-          "ajar": "Niet correct gesloten"
+          "ajar": "Niet goed dicht"
         }
       },
       "sensor_laundry_reload": {
@@ -965,6 +1141,14 @@
       "sensor_oven_current_temperature": {
         "name": "Huidige temperatuur{group_name}"
       },
+      "sensor_stop_watch_state": {
+        "name": "Stopwatch",
+        "state": {
+          "off": "Uit",
+          "running": "Loopt",
+          "paused": "Gepauzeerd"
+        }
+      },
       "sensor_oven_current_meatprobe_temperature": {
         "name": "Huidige vleessonde temperatuur"
       },
@@ -978,7 +1162,7 @@
         "name": "Verzadiging vetfilter"
       },
       "sensor_carbon_filter_saturation": {
-        "name": "Verzadiging koolstoffilter"
+        "name": "Verzadiging geurfilter"
       },
       "sensor_hob_zone_state": {
         "name": "Status zone{group_name}",
@@ -1138,6 +1322,9 @@
           "initializenewcartridge": "Initiëren Cartridge"
         }
       },
+      "sensor_host": {
+        "name": "IP-adres"
+      },
       "sensor_washer_laundry_load": {
         "name": "Gemeten lading"
       },
@@ -1151,6 +1338,58 @@
       }
     },
     "select": {
+      "select_hood_filter_notification": {
+        "name": "Meldingen over filterverzadiging",
+        "state": {
+          "lessfrequent": "Minder vaak",
+          "regular": "Standaard",
+          "morefrequent": "Vaker"
+        }
+      },
+      "select_hood_ventilation_profile": {
+        "name": "Ventilatorprofiel",
+        "state": {
+          "defaultprofile": "Standaard",
+          "silentprofile": "Stil",
+          "powerprofile": "Krachtig"
+        }
+      },
+      "select_hood_ventilation_startup": {
+        "name": "Ventilator bij inschakelen",
+        "state": {
+          "manualventing": "Handmatige modus",
+          "automaticventing": "Automatische modus"
+        }
+      },
+      "select_hood_ventilation_shutdown": {
+        "name": "Ventilator bij uitschakelen",
+        "state": {
+          "off": "Uit",
+          "delayedshutoff": "Ventilatornaloop"
+        }
+      },
+      "select_hood_favorite_001_functionality": {
+        "name": "Favorietenknop kort indrukken",
+        "state": {
+          "off": "Uit",
+          "workinglightbrightnesslevel1": "Helderheid licht verlaagd",
+          "workinglightbrightnesslevel2": "Helderheid matig verlaagd",
+          "workinglightbrightnesslevel3": "Helderheid sterk verlaagd",
+          "resetgreasefiltersaturation": "Verzadiging vetfilter resetten",
+          "externaltrigger": "Smarthome-koppeling"
+        }
+      },
+      "select_hood_favorite_002_functionality": {
+        "name": "Favorietenknop lang indrukken",
+        "state": {
+          "off": "Uit",
+          "workinglightbrightnesslevel1": "Helderheid licht verlaagd",
+          "workinglightbrightnesslevel2": "Helderheid matig verlaagd",
+          "workinglightbrightnesslevel3": "Helderheid sterk verlaagd",
+          "resetgreasefiltersaturation": "Verzadiging vetfilter resetten",
+          "externaltrigger": "Smarthome-koppeling"
+        }
+      },
       "select_drying_assistant_all_programs": {
         "name": "Automatische deuropening",
         "state": {
@@ -1187,6 +1426,15 @@
           "off": "Uit"
         }
       },
+      "select_sound_level_key": {
+        "name": "Toetsvolume",
+        "state": {
+          "off": "Uit",
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog"
+        }
+      },
       "select_water_hardness": {
         "name": "Waterhardheid",
         "state": {
@@ -1214,18 +1462,18 @@
           "dishcare_dishwasher_program_intensiv70": "Intensief 70°",
           "dishcare_dishwasher_program_auto2": "Auto 45-65°",
           "dishcare_dishwasher_program_eco50": "Eco 50°",
-          "dishcare_dishwasher_program_quick45": "Speed 45°",
+          "dishcare_dishwasher_program_quick45": "Snel 45°",
           "dishcare_dishwasher_program_prerinse": "Voorspoelen",
           "dishcare_dishwasher_program_quick65": "Speed 65°",
           "dishcare_dishwasher_program_machinecare": "Machinereiniging",
           "dishcare_dishwasher_program_glas40": "Glas 40°",
-          "dishcare_dishwasher_program_glasshine": "brilliantShine",
+          "dishcare_dishwasher_program_glassshine": "brilliantShine",
           "dishcare_dishwasher_program_intensivpower": "Intensief+ 70°",
           "dishcare_dishwasher_program_kurz60": "Speed 60°",
           "dishcare_dishwasher_program_learningdishwasher": "Intelligent",
           "dishcare_dishwasher_program_maxefficient": "Max Efficient",
-          "dishcare_dishwasher_program_mixedload": "Mix belading",
-          "dishcare_dishwasher_program_nightwash": "Stil 50°",
+          "dishcare_dishwasher_program_mixedload": "Gemengde belading",
+          "dishcare_dishwasher_program_nightwash": "Nachtprogramma 50°",
           "dishcare_dishwasher_program_quickd": "Snel Was & Droog",
           "dishcare_dishwasher_program_super60": "Super 60°",
           "favorite_001": "Favoriet 1",
@@ -1238,6 +1486,10 @@
           "favorite_008": "Favoriet 8",
           "favorite_009": "Favoriet 9",
           "favorite_010": "Favoriet 10",
+          "cooking_common_program_hood_venting": "Ventilatorstand",
+          "cooking_common_program_hood_automatic": "Automatische modus",
+          "cooking_common_program_hood_interval": "Intervalventilatie",
+          "cooking_common_program_hood_delayedshutoff": "Ventilatornaloop",
           "cooking_oven_program_heatingmode_bottomheating": "Verw.wijze: Onderverwarming",
           "cooking_oven_program_heatingmode_frozenheatupspecial": "Verw.wijze: CoolStart functie",
           "cooking_oven_program_heatingmode_grilllargearea": "Verw.wijze: Grill, groot gebied",
@@ -1518,6 +1770,29 @@
           "laundrycare_common_program_memory6": "Opgeslagen 6",
           "laundrycare_common_program_memory7": "Opgeslagen 7",
           "laundrycare_common_program_memory8": "Opgeslagen 8",
+          "favorite_011": "Favoriet 11",
+          "favorite_012": "Favoriet 12",
+          "favorite_013": "Favoriet 13",
+          "favorite_014": "Favoriet 14",
+          "favorite_015": "Favoriet 15",
+          "favorite_016": "Favoriet 16",
+          "favorite_017": "Favoriet 17",
+          "favorite_018": "Favoriet 18",
+          "favorite_019": "Favoriet 19",
+          "favorite_020": "Favoriet 20",
+          "favorite_021": "Favoriet 21",
+          "favorite_022": "Favoriet 22",
+          "favorite_023": "Favoriet 23",
+          "favorite_024": "Favoriet 24",
+          "favorite_025": "Favoriet 25",
+          "favorite_026": "Favoriet 26",
+          "favorite_027": "Favoriet 27",
+          "favorite_028": "Favoriet 28",
+          "favorite_029": "Favoriet 29",
+          "favorite_030": "Favoriet 30",
+          "unknown": "Onbekend",
+          "dishcare_dishwasher_program_auto1": "Auto 35-45°",
+          "dishcare_dishwasher_program_auto3": "Auto 65-75°",
           "laundrycare_dryer_program_blankets": "Dekens",
           "laundrycare_dryer_program_businessshirts": "Overhemden/blouses",
           "laundrycare_dryer_program_businessshirts_easyiron": "Overhemden/blouses kreukherstellend",
@@ -1921,6 +2196,13 @@
           "business": "Overhemd"
         }
       },
+      "select_dishwasher_interior_light_mode": {
+        "name": "emotionLight-modus",
+        "state": {
+          "applianceondooropen": "Apparaat aan en deur open",
+          "alwaysondooropen": "Deur open"
+        }
+      },
       "select_oven_level": {
         "name": "Niveau",
         "state": {
@@ -2024,6 +2306,77 @@
           "fanstage03": "3"
         }
       },
+      "select_hood_delayed_shutoff_stage": {
+        "name": "Stand ventilatornaloop",
+        "state": {
+          "fanoff": "Uit",
+          "fanstage01": "Stand 1",
+          "fanstage02": "Stand 2",
+          "fanstage03": "Stand 3"
+        }
+      },
+      "select_liquid_volume_unit": {
+        "name": "Volume-eenheid",
+        "state": {
+          "milliliter": "Milliliter",
+          "fluidounces": "Fluid ounces"
+        }
+      },
+      "select_temperature_unit": {
+        "name": "Temperatuureenheid",
+        "state": {
+          "celsius": "Celsius",
+          "fahrenheit": "Fahrenheit"
+        }
+      },
+      "select_hood_carbon_filter_type": {
+        "name": "Geurfilter",
+        "state": {
+          "none": "Geen geurfilter",
+          "basiccarbonfilter": "Geurfilter",
+          "regenerativecarbonfilter": "Regenereerbaar geurfilter",
+          "notselected": "Geen filtertype geselecteerd"
+        }
+      },
+      "select_hood_venting_level": {
+        "name": "Ventilatorstand",
+        "state": {
+          "off": "Uit",
+          "fanstage01": "Stand 1",
+          "fanstage02": "Stand 2",
+          "fanstage03": "Stand 3",
+          "fanstage04": "Stand 4",
+          "fanstage05": "Stand 5",
+          "intensivestage1": "Intensiefstand 1",
+          "intensivestage2": "Intensiefstand 2",
+          "boost": "Boost"
+        }
+      },
+      "select_hood_color_temperature": {
+        "name": "Kleurtemperatuur",
+        "state": {
+          "custom": "Aangepast",
+          "warm": "Warm",
+          "warmtoneutral": "Warm tot neutraal",
+          "neutral": "Neutraal",
+          "neutraltocold": "Neutraal tot koud",
+          "cold": "Koud"
+        }
+      },
+      "select_hood_light_startup": {
+        "name": "Automatische verlichting bij inschakelen",
+        "state": {
+          "turnonlight": "Ingeschakeld",
+          "keeplightoff": "Uitgeschakeld"
+        }
+      },
+      "select_hood_light_shutdown": {
+        "name": "Automatische verlichting bij uitschakelen",
+        "state": {
+          "turnofflight": "Ingeschakeld",
+          "keeplighton": "Uitgeschakeld"
+        }
+      },
       "select_hob_delayed_shutoff_stage": {
         "name": "Vertraagde uitschakeling niveau",
         "state": {
@@ -2079,8 +2432,20 @@
       }
     },
     "button": {
+      "button_acknowledge_event": {
+        "name": "Melding bevestigen"
+      },
+      "button_reject_event": {
+        "name": "Melding afwijzen"
+      },
       "button_abort_program": {
         "name": "Stop"
+      },
+      "button_stop_watch_start_pause_resume": {
+        "name": "Stopwatch start/pauze"
+      },
+      "button_stop_watch_reset": {
+        "name": "Stopwatch resetten"
       },
       "button_start_program": {
         "name": "Start"
@@ -2090,9 +2455,36 @@
       },
       "button_resume_program": {
         "name": "Hervatten"
+      },
+      "button_mains_power_off": {
+        "name": "Uitschakelen"
+      },
+      "button_hood_carbon_filter_reset": {
+        "name": "Geurfilter resetten"
+      },
+      "button_hood_grease_filter_reset": {
+        "name": "Vetfilterstatus resetten"
+      },
+      "button_hood_regenerative_carbon_filter_reset": {
+        "name": "Regenereerbaar geurfilter resetten"
+      },
+      "button_hood_regenerative_carbon_filter_lifetime_reset": {
+        "name": "Levensduur regenereerbaar geurfilter resetten"
       }
     },
     "number": {
+      "number_hood_automatic_sensitivity": {
+        "name": "Gevoeligheid automatische modus"
+      },
+      "number_hood_interval_total_time": {
+        "name": "Totale intervalduur"
+      },
+      "number_silence_on_demand_default_time": {
+        "name": "Duur Silence on Demand"
+      },
+      "number_finish_in": {
+        "name": "Klaar in"
+      },
       "number_fill_quantity": {
         "name": "Vul hoeveelheid"
       },
@@ -2133,13 +2525,19 @@
         "name": "Tijdsinterval inschakelen"
       },
       "number_hood_delayed_shutoff_time": {
-        "name": "Vertraagd uitschakelen"
+        "name": "Duur ventilatornaloop"
+      },
+      "number_hood_boost_time": {
+        "name": "Boostduur"
       },
       "number_hood_sensor_sensitivity": {
         "name": "Sensorgevoeligheid"
       },
       "number_start_in": {
         "name": "Start over"
+      },
+      "number_setting_alarm_clock": {
+        "name": "Wekker"
       }
     },
     "light": {
@@ -2156,7 +2554,7 @@
         "name": "Kookverlichting"
       },
       "light_cooking_ambient_lighting": {
-        "name": "Bladverlichting"
+        "name": "Sfeerverlichting"
       }
     },
     "fan": {
@@ -2166,6 +2564,42 @@
     }
   },
   "services": {
+    "select_program_with_options": {
+      "name": "Programma met opties selecteren",
+      "description": "Selecteer een programma in één lokaal verzoek met precies de opgegeven opties. Sommige apparaten vragen om bevestiging op het bedieningspaneel. Controleer het apparaat na een time-out. Succes betekent alleen dat het apparaat het verzoek heeft geaccepteerd, niet dat het is bevestigd.",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Apparaat"
+        },
+        "program": {
+          "name": "Programma",
+          "description": "Volledige programmasleutel uit de apparaatcatalogus."
+        },
+        "options": {
+          "name": "Opties",
+          "description": "Geef alle opties die voor deze selectie nodig zijn op als volledige optiesleutels en waarden. Gebruik seconden voor tijdsduren en een lege mapping als er geen opties nodig zijn."
+        }
+      }
+    },
+    "start_program_with_options": {
+      "name": "Programma met opties starten",
+      "description": "Start een programma met expliciete opties in één lokaal verzoek, zonder automatische nieuwe pogingen.",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Apparaat"
+        },
+        "program": {
+          "name": "Programma",
+          "description": "Volledige programmasleutel uit de apparaatcatalogus."
+        },
+        "options": {
+          "name": "Opties",
+          "description": "Optiesleutels en getypeerde waarden; alleen ondersteunde opties."
+        }
+      }
+    },
     "start_program": {
       "name": "Start programma",
       "description": "Start het geselecteerde programma",
@@ -2177,6 +2611,10 @@
         "start_in": {
           "name": "Start over",
           "description": "Stel de start van het programma uit"
+        },
+        "finish_in": {
+          "name": "Klaar in",
+          "description": "Tijd waarbinnen het programma klaar moet zijn"
         }
       }
     },
@@ -2191,8 +2629,117 @@
         "start_in": {
           "name": "Vertraging",
           "description": "Stel startvertraging in"
+        },
+        "finish_in": {
+          "name": "Klaar in",
+          "description": "Stel in over hoeveel tijd het programma klaar moet zijn"
         }
       }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Weergaveopties voor favorieten",
+        "data": {
+          "filter_unsaved_favorites": "Niet-opgeslagen favorieten verbergen"
+        },
+        "data_description": {
+          "filter_unsaved_favorites": "Toon in de programmakeuze alleen favorieten die je hebt opgeslagen. Standaardprogramma's blijven ongewijzigd."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_pending_decision": {
+      "message": "Niets om af te wijzen. De oven vraagt niet om verder te garen."
+    },
+    "no_pending_event": {
+      "message": "Niets om te bevestigen. Maak de keuze op het apparaat."
+    },
+    "start_in_not_available": {
+      "message": "'Start over' is niet beschikbaar op dit apparaat"
+    },
+    "finish_in_not_available": {
+      "message": "'Klaar in' is niet beschikbaar op dit apparaat"
+    },
+    "finish_in_not_writable": {
+      "message": "'Klaar in' kon niet op tijd op het apparaat worden ingesteld. Probeer het opnieuw."
+    },
+    "select_program_error": {
+      "message": "Fout {code} bij het selecteren van het programma, resource {resource}"
+    },
+    "start_program_error": {
+      "message": "Fout {code} bij het starten van het programma, resource {resource}"
+    },
+    "no_program_selected": {
+      "message": "Geen programma geselecteerd"
+    },
+    "auth_failed": {
+      "message": "Authenticatie mislukt voor {host}"
+    },
+    "cannot_connect": {
+      "message": "Kan geen verbinding maken met {host}"
+    },
+    "no_device_info": {
+      "message": "Apparaat heeft geen apparaatinformatie"
+    },
+    "speed_invalid": {
+      "message": "Snelheid {percentage} is ongeldig"
+    },
+    "not_appliance": {
+      "message": "Geen Home Connect-apparaat"
+    },
+    "access_error": {
+      "message": "Entiteit is niet toegankelijk"
+    },
+    "code_respons": {
+      "message": "Foutmelding van het apparaat: {message}"
+    },
+    "not_connected": {
+      "message": "Client is niet verbonden"
+    },
+    "command_timeout": {
+      "message": "Het apparaat heeft niet op tijd op de opdracht gereageerd"
+    },
+    "read_only": {
+      "message": "Dit is momenteel alleen-lezen en kan nu niet worden gewijzigd"
+    },
+    "favorite_not_saved": {
+      "message": "Favoriet {slot} is nog niet op het apparaat opgeslagen. Sla deze eerst op in de Home Connect-app of op het apparaat."
+    },
+    "program_not_selectable": {
+      "message": "“{program}” kan nu niet worden geselecteerd."
+    },
+    "start_in_needs_program": {
+      "message": "Selecteer eerst een programma en stel daarna de uitgestelde start in."
+    },
+    "option_needs_program": {
+      "message": "Selecteer eerst een programma en wijzig daarna deze optie."
+    },
+    "start_in_not_supported": {
+      "message": "Dit programma ondersteunt geen uitgestelde start."
+    },
+    "invalid_coffee_quantity": {
+      "message": "Deze hoeveelheid is niet beschikbaar voor de geselecteerde drank."
+    },
+    "coffee_quantity_rejected": {
+      "message": "Het apparaat heeft deze hoeveelheid voor de geselecteerde drank geweigerd. Controleer de toegestane stappen in de Home Connect-app."
+    },
+    "invalid_step": {
+      "message": "Waarde niet toegestaan: gebruik een veelvoud van {step} {unit} van {min} tot {max} {unit}"
+    },
+    "invalid_enum_number": {
+      "message": "Waarde {value} niet toegestaan: gebruik {allowed} {unit}"
+    },
+    "debug_log_written": {
+      "message": "Opgeschoond debuglogboek: config/{file}. Plaats dit bestand in je melding. Het logboek dat Home Assistant nu aanbiedt heb je niet nodig; sluit het met X."
+    },
+    "diagnostics_written": {
+      "message": "Opgeschoonde diagnostiek voor je apparaten is aangemaakt: config/{folder} (één bestand per apparaat). Plaats het bestand van het betreffende apparaat in je melding."
+    },
+    "not_loaded": {
+      "message": "Het apparaat is niet ingesteld."
     }
   }
 }
